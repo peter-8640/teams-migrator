@@ -27,9 +27,7 @@ async def main():
         ),
     }
 
-    sharepoint_map = {
-        "https://old-teams.sharepoint.com/sites/old-teams-site/Freigegebene Dokumente": "https://new-teams.sharepoint.com/sites/new-teams-site/Shared Documents",
-    }
+    sharepoint_map = {config['migratin_source']['sharepoint_url']: config['migration_target']['sharepoint_url']}
 
     old_teams = Graph(azure_settings_old, False, default_user, user_map, sharepoint_map)
     new_teams = Graph(azure_settings_new, True, default_user, user_map, sharepoint_map)
