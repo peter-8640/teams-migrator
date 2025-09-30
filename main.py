@@ -11,12 +11,10 @@ async def main():
     print("SDK handles throtteling internally")
 
     # Load settings
-    config_old = configparser.ConfigParser()
-    config_old.read(["config-old-teams.cfg"])
-    azure_settings_old = config_old["azure"]
-    config_new = configparser.ConfigParser()
-    config_new.read(["config-new-teams.cfg"])
-    azure_settings_new = config_new["azure"]
+    config = configparser.ConfigParser()
+    config.read("config.cfg")
+    azure_settings_old = config["azure-old-team"]
+    azure_settings_new = config["azure-new-team"]
 
     default_user = ["00000000-0000-0000-0000-000000000000", "John Doe"]
 
