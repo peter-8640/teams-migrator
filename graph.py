@@ -1,5 +1,4 @@
 import requests
-import os
 import re
 from configparser import SectionProxy
 from msal import PublicClientApplication
@@ -43,7 +42,6 @@ class Graph:
     user_map: dict[str, str]
     sharepoint_map: dict[str, str]
     tenant_id: str
-
     def __init__(
         self,
         config: SectionProxy,
@@ -54,6 +52,7 @@ class Graph:
     ):
         self.settings = config
         client_id = self.settings["clientId"]
+        client_secret = self.settings['CLIENT_SECRET']
         self.tenant_id = self.settings["tenantId"]
         self.graph_scopes = self.settings["graphUserScopes"].split(" ")
         self.default_user = default_user
@@ -64,7 +63,7 @@ class Graph:
             self.credential = ClientSecretCredential(
                 self.tenant_id,
                 client_id,
-                os.environ.get("CLIENT_SECRET"),
+                client_secret
             )
             self.client = GraphServiceClient(credentials=self.credential, scopes=self.graph_scopes)
         else:
